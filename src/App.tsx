@@ -1,68 +1,75 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { BrowserRouter } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import "./App.css";
 
-import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/Footer/Footer";
-import Aurora from "./components/Background/Aurora";
-import ScrollControls from "./components/ScrollControls/ScrollControls";
-import CommandPalette from "./components/CommandPalette/CommandPalette";
-import ResumeModal from "./components/ResumeModal/ResumeModal";
-import AskAssistant from "./components/AskAssistant/AskAssistant";
+import GojoNavbar from "./components/Gojo/GojoNavbar";
+import ChapterIntro from "./components/Gojo/ChapterIntro";
+import ChapterBattle from "./components/Gojo/ChapterBattle";
+import ChapterDomain from "./components/Gojo/ChapterDomain";
+import MeetDeveloperModal from "./components/MeetDeveloperModal/MeetDeveloperModal";
 import ProjectDemoModal from "./components/ProjectDemoModal/ProjectDemoModal";
+import ResumeModal from "./components/ResumeModal/ResumeModal";
+import CommandPalette from "./components/CommandPalette/CommandPalette";
+import AskAssistant from "./components/AskAssistant/AskAssistant";
+import ScrollControls from "./components/ScrollControls/ScrollControls";
 import type { ProjectItem } from "./data/projects";
+import { profile } from "./data/profile";
 
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Experience from "./pages/Experience";
-import Projects from "./pages/Projects";
-import Skills from "./pages/Skills";
-import Research from "./pages/Research";
-import Contact from "./pages/Contact";
-
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [location.pathname]);
-
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/research" element={<Research />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </AnimatePresence>
-  );
-}
+const SECTION_IDS = [
+  "home",
+  "battle",
+  "about",
+  "skills",
+  "experience",
+  "projects",
+  "achievements",
+  "education",
+  "contact",
+];
 
 export default function App() {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("portfolio-theme") === "dark";
-  });
+  const [activeSection, setActiveSection] = useState("home");
+  const [developerOpen, setDeveloperOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [globalDemo, setGlobalDemo] = useState<ProjectItem | null>(null);
+  const [activeDemo, setActiveDemo] = useState<ProjectItem | null>(null);
+
+  const navigateTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveSection(id);
+    }
+  };
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
-  }, [isDark]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { threshold: [0.2, 0.45, 0.7] }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPaletteOpen((prev) => !prev);
+        setPaletteOpen((p) => !p);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -70,38 +77,77 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
-      <Aurora />
-      <ScrollControls />
-      <Toaster position="bottom-right" />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <div className="min-h-screen bg-[#050510] text-[#f8fafc] selection:bg-[#7c3aed] selection:text-white">
+          <ScrollControls />
+          <Toaster position="bottom-right" />
 
-      <Navbar
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
+          <GojoNavbar
+            activeSection={activeSection}
+            onNavigate={navigateTo}
+            onOpenPalette={() => setPaletteOpen(true)}
+            onOpenDeveloper={() => setDeveloperOpen(true)}
+          />
 
-      <AnimatedRoutes />
-      <Footer />
+          <main>
+            <ChapterIntro
+              onNavigate={navigateTo}
+              onOpenDeveloper={() => setDeveloperOpen(true)}
+            />
+            <ChapterBattle />
+            <ChapterDomain
+              onOpenDemo={(project) => setActiveDemo(project)}
+              onOpenResume={() => setResumeOpen(true)}
+              onOpenDeveloper={() => setDeveloperOpen(true)}
+            />
+          </main>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
-        onOpenDemo={(project) => setGlobalDemo(project)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
+          <footer className="border-t border-white/10 bg-[#050510] py-10 text-center">
+            <p className="text-xs font-mono text-slate-400">
+              © 2026 {profile.name} · {profile.email} · {profile.location}
+            </p>
+            <p className="text-[11px] font-mono text-slate-500 mt-1.5">
+              “Exploring Intelligence Beyond Limits.”
+            </p>
+          </footer>
 
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+          {/* Separate Meet the Developer Personal Reveal */}
+          <MeetDeveloperModal
+            open={developerOpen}
+            onClose={() => setDeveloperOpen(false)}
+          />
 
-      <ProjectDemoModal project={globalDemo} onClose={() => setGlobalDemo(null)} />
+          {/* Interactive Project Demo Modal (preserved) */}
+          <ProjectDemoModal
+            project={activeDemo}
+            onClose={() => setActiveDemo(null)}
+          />
 
-      <AskAssistant
-        onOpenDemo={(project) => setGlobalDemo(project)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
-    </BrowserRouter>
+          {/* Inline Resume PDF Preview Modal (preserved) */}
+          <ResumeModal
+            open={resumeOpen}
+            onClose={() => setResumeOpen(false)}
+          />
+
+          {/* Command Palette Ctrl+K (preserved) */}
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            isDark={true}
+            onToggleTheme={() => setDeveloperOpen(true)}
+            onOpenDemo={(project) => setActiveDemo(project)}
+            onOpenResume={() => setResumeOpen(true)}
+            onNavigateSection={navigateTo}
+          />
+
+          {/* Floating Ask Portfolio AI Assistant (preserved) */}
+          <AskAssistant
+            onOpenDemo={(project) => setActiveDemo(project)}
+            onOpenResume={() => setResumeOpen(true)}
+          />
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

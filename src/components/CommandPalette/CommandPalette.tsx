@@ -5,7 +5,6 @@ import {
   Copy,
   Download,
   FileText,
-  Moon,
   Play,
   Search,
   Sun,
@@ -22,6 +21,7 @@ interface Props {
   onToggleTheme: () => void;
   onOpenDemo: (project: ProjectItem) => void;
   onOpenResume: () => void;
+  onNavigateSection?: (id: string) => void;
 }
 
 interface CommandItem {
@@ -36,13 +36,21 @@ interface CommandItem {
 export default function CommandPalette({
   open,
   onClose,
-  isDark,
   onToggleTheme,
   onOpenDemo,
   onOpenResume,
+  onNavigateSection,
 }: Props) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+
+  const go = (id: string, route: string) => {
+    if (onNavigateSection) {
+      onNavigateSection(id);
+    } else {
+      navigate(route);
+    }
+  };
 
   useEffect(() => {
     if (!open) {
@@ -58,13 +66,16 @@ export default function CommandPalette({
 
   const items: CommandItem[] = useMemo(() => {
     const navItems: CommandItem[] = [
-      { id: "nav-home", group: "Navigate", label: "Home", hint: "/", icon: ArrowRight, action: () => navigate("/") },
-      { id: "nav-about", group: "Navigate", label: "About Me", hint: "/about", icon: ArrowRight, action: () => navigate("/about") },
-      { id: "nav-exp", group: "Navigate", label: "Experience Timeline", hint: "/experience", icon: ArrowRight, action: () => navigate("/experience") },
-      { id: "nav-proj", group: "Navigate", label: "Projects & Demos", hint: "/projects", icon: ArrowRight, action: () => navigate("/projects") },
-      { id: "nav-skills", group: "Navigate", label: "Skills & Tech Stack", hint: "/skills", icon: ArrowRight, action: () => navigate("/skills") },
-      { id: "nav-research", group: "Navigate", label: "Research & Achievements", hint: "/research", icon: ArrowRight, action: () => navigate("/research") },
-      { id: "nav-contact", group: "Navigate", label: "Contact", hint: "/contact", icon: ArrowRight, action: () => navigate("/contact") },
+      { id: "nav-home", group: "Navigate", label: "Chapter I · Home", hint: "#home", icon: ArrowRight, action: () => go("home", "/") },
+      { id: "nav-battle", group: "Navigate", label: "Chapter II · Blue vs Purple", hint: "#battle", icon: ArrowRight, action: () => go("battle", "/") },
+      { id: "nav-about", group: "Navigate", label: "About Me", hint: "#about", icon: ArrowRight, action: () => go("about", "/about") },
+      { id: "nav-skills", group: "Navigate", label: "Skills & Tech Stack", hint: "#skills", icon: ArrowRight, action: () => go("skills", "/skills") },
+      { id: "nav-exp", group: "Navigate", label: "Experience Timeline", hint: "#experience", icon: ArrowRight, action: () => go("experience", "/experience") },
+      { id: "nav-proj", group: "Navigate", label: "Projects & Demos", hint: "#projects", icon: ArrowRight, action: () => go("projects", "/projects") },
+      { id: "nav-ach", group: "Navigate", label: "Achievements & Certifications", hint: "#achievements", icon: ArrowRight, action: () => go("achievements", "/research") },
+      { id: "nav-edu", group: "Navigate", label: "Education", hint: "#education", icon: ArrowRight, action: () => go("education", "/about") },
+      { id: "nav-research", group: "Navigate", label: "Research & Open Source", hint: "#research", icon: ArrowRight, action: () => go("research", "/research") },
+      { id: "nav-contact", group: "Navigate", label: "Contact", hint: "#contact", icon: ArrowRight, action: () => go("contact", "/contact") },
     ];
 
     const demoItems: CommandItem[] = projects.map((p) => ({
@@ -112,15 +123,15 @@ export default function CommandPalette({
       {
         id: "act-theme",
         group: "Actions",
-        label: isDark ? "Switch to Light Editorial Theme" : "Switch to Obsidian Dark Theme",
-        hint: "Theme",
-        icon: isDark ? Sun : Moon,
+        label: "Meet the Developer (Personal Profile)",
+        hint: "Reveal photo",
+        icon: Sun,
         action: onToggleTheme,
       },
     ];
 
     return [...quickItems, ...demoItems, ...navItems];
-  }, [isDark, navigate, onOpenDemo, onOpenResume, onToggleTheme]);
+  }, [onNavigateSection, navigate, onOpenDemo, onOpenResume, onToggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -1,45 +1,151 @@
 /* =========================================================
-   Portfolio Component & Motion Styles
-   Companion stylesheet to src/index.css theme tokens
+   Gojo Cinematic Energy Keyframes & Special Effects
 ========================================================= */
 
 #root {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  background-color: #050510;
+  color: #f8fafc;
 }
 
-main {
-  flex: 1 0 auto;
-}
-
-/* Smooth focus-visible accessibility ring */
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid #00c8ff;
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* Subtle architectural card accent strip on hover */
-.editorial-card {
-  position: relative;
+@keyframes spin-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
-/* Animated gradient divider accent */
-.accent-rule {
-  height: 2px;
-  width: 56px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), var(--teal));
+@keyframes spin-reverse-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
 }
 
-/* Soft floating motion for hero credential badges */
+.ring-spin {
+  animation: spin-slow 42s linear infinite;
+}
+
+.ring-spin-reverse {
+  animation: spin-reverse-slow 58s linear infinite;
+}
+
+@keyframes ken-burns {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1%, -1%, 0);
+  }
+}
+
+.bg-ken-burns {
+  animation: ken-burns 26s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-130px) translateX(24px);
+    opacity: 0;
+  }
+}
+
+.energy-particle {
+  animation: particle-float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes streak-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.energy-streak {
+  animation: streak-sweep var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes energy-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+.energy-orb-pulse {
+  animation: energy-pulse 4.8s ease-in-out infinite;
+}
+
+@keyframes clash-wave-left {
+  0%, 100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(28px) scaleY(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes clash-wave-right {
+  0%, 100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(-28px) scaleY(1.08);
+    opacity: 0.95;
+  }
+}
+
+.clash-left {
+  animation: clash-wave-left 6s ease-in-out infinite;
+}
+
+.clash-right {
+  animation: clash-wave-right 6s ease-in-out infinite;
+}
+
 @keyframes float-gentle {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
   }
 }
 
@@ -47,28 +153,23 @@ main {
   animation: float-gentle 5.5s ease-in-out infinite;
 }
 
-.float-gentle-delayed {
-  animation: float-gentle 6.2s ease-in-out 1.4s infinite;
-}
-
-/* Shimmer highlight for featured/status badges */
-@keyframes subtle-pulse-ring {
+@keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35);
+    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0.5);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(15, 118, 110, 0);
+    box-shadow: 0 0 0 10px rgba(0, 200, 255, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0);
   }
 }
 
 .pulse-dot {
-  animation: subtle-pulse-ring 2.4s infinite;
+  animation: pulse-ring 2.4s infinite;
 }
 
-/* Clean scrollbars inside demo code blocks & drawers */
+/* Clean custom scrollbars in code/demo drawers */
 pre::-webkit-scrollbar,
 .overflow-y-auto::-webkit-scrollbar {
   width: 6px;
@@ -77,33 +178,6 @@ pre::-webkit-scrollbar,
 
 pre::-webkit-scrollbar-thumb,
 .overflow-y-auto::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(168, 85, 247, 0.45);
   border-radius: 999px;
-}
-
-pre::-webkit-scrollbar-thumb:hover,
-.overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* Print styles for recruiter-friendly PDF export */
-@media print {
-  header,
-  footer,
-  .fixed {
-    display: none !important;
-  }
-
-  body,
-  main {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    padding-top: 0 !important;
-  }
-
-  .editorial-card {
-    box-shadow: none !important;
-    border-color: #cbd5e1 !important;
-    break-inside: avoid;
-  }
 }
