@@ -1,196 +1,174 @@
-import { motion } from "framer-motion";
-import {
-  Mail,
-  MapPin,
-  GitBranch,
-  Link,
-  Download,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Copy, Download, GitBranch, Link2, Mail, MapPin, Phone, Send } from "lucide-react";
+import toast from "react-hot-toast";
 import PageLayout from "../layouts/PageLayout";
-
-const cardVariant = {
-  whileHover: {
-    y: -8,
-    boxShadow: "0px 0px 40px rgba(37,99,235,.30)",
-  },
-};
+import { profile } from "../data/profile";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const copyValue = (label: string, value: string) => {
+    navigator.clipboard?.writeText(value);
+    toast.success(`Copied ${label}: ${value}`);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      toast.error("Please fill in your name, email, and message.");
+      return;
+    }
+
+    const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subject || `Portfolio inquiry from ${name}`
+    )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+
+    window.location.href = mailto;
+    toast.success("Opening your email client to send the message!");
+  };
+
   return (
     <PageLayout>
-      <section className="section">
+      <section className="section-shell pt-8">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#1e3a8a]">
+          Contact
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold font-display text-slate-900 mt-3">
+          Let’s Connect
+        </h1>
+        <p className="text-slate-600 mt-4 max-w-2xl leading-relaxed">
+          I’m actively seeking Graduate Engineer Trainee, Data Analytics, AI/ML, and Full-Stack
+          opportunities. Reach out directly or send a quick note below.
+        </p>
 
-        {/* Heading */}
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 mt-12">
+          {/* Contact Details */}
+          <div className="space-y-4">
+            <div className="editorial-card rounded-2xl p-5 flex items-center justify-between gap-3">
+              <a href={`mailto:${profile.email}`} className="flex items-center gap-4 min-w-0">
+                <span className="p-3 rounded-xl bg-[#eff6ff] text-[#1e3a8a] shrink-0">
+                  <Mail className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-500">Email</p>
+                  <p className="text-sm font-semibold text-slate-900 truncate">{profile.email}</p>
+                </div>
+              </a>
+              <button
+                onClick={() => copyValue("email", profile.email)}
+                aria-label="Copy email"
+                className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-[#1e3a8a] hover:border-slate-300 transition cursor-pointer shrink-0"
+              >
+                <Copy className="w-4 h-4" />
+              </button>
+            </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <p className="text-blue-400 uppercase tracking-[4px] font-semibold">
-            Contact
-          </p>
+            <div className="editorial-card rounded-2xl p-5 flex items-center justify-between gap-3">
+              <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="flex items-center gap-4 min-w-0">
+                <span className="p-3 rounded-xl bg-teal-50 text-[#0f766e] shrink-0">
+                  <Phone className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-500">Phone</p>
+                  <p className="text-sm font-semibold text-slate-900 truncate">{profile.phone}</p>
+                </div>
+              </a>
+              <button
+                onClick={() => copyValue("phone", profile.phone)}
+                aria-label="Copy phone"
+                className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-[#0f766e] hover:border-slate-300 transition cursor-pointer shrink-0"
+              >
+                <Copy className="w-4 h-4" />
+              </button>
+            </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mt-4">
-            <span className="gradient-text">
-              Let's Work Together
-            </span>
-          </h1>
-
-          <p className="text-gray-300 leading-8 tracking-wide text-xl mt-8 max-w-3xl">
-            I'm actively looking for opportunities in AI Engineering,
-            Full Stack Development, and Product Technical Analyst roles.
-            If you have an exciting opportunity, let's connect.
-          </p>
-        </motion.div>
-
-        {/* Main Grid */}
-
-        <div className="grid lg:grid-cols-2 gap-16 mt-20">
-
-          {/* Left */}
-
-          <div className="space-y-6">
-
-            <motion.div
-              {...cardVariant}
-              transition={{ duration: .3 }}
-              className="glass card-hover rounded-3xl p-6 flex gap-5"
-            >
-              <Mail className="text-blue-500 mt-1" />
-
+            <a href={profile.github} target="_blank" rel="noreferrer" className="editorial-card rounded-2xl p-5 flex items-center gap-4">
+              <span className="p-3 rounded-xl bg-slate-100 text-slate-800">
+                <GitBranch className="w-5 h-5" />
+              </span>
               <div>
-                <h3 className="font-semibold text-xl">
-                  Email
-                </h3>
-
-                <p className="text-gray-300 leading-8">
-                  rajpootsindhu2411@gmail.com
-                </p>
+                <p className="text-xs font-mono text-slate-500">GitHub</p>
+                <p className="text-sm font-semibold text-slate-900">github.com/Sindhurajpoot</p>
               </div>
-            </motion.div>
+            </a>
 
-            <motion.div
-              {...cardVariant}
-              transition={{ duration: .3 }}
-              className="glass card-hover rounded-3xl p-6 flex gap-5"
-            >
-              <GitBranch className="text-blue-500 mt-1" />
-
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="editorial-card rounded-2xl p-5 flex items-center gap-4">
+              <span className="p-3 rounded-xl bg-[#eff6ff] text-[#1e3a8a]">
+                <Link2 className="w-5 h-5" />
+              </span>
               <div>
-                <h3 className="font-semibold text-xl">
-                  GitHub
-                </h3>
-
-                <a
-                  href="https://github.com/Sindhurajpoot"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-blue-400 hover:text-cyan-400 transition"
-                >
-                  github.com/Sindhurajpoot
-                </a>
+                <p className="text-xs font-mono text-slate-500">LinkedIn</p>
+                <p className="text-sm font-semibold text-slate-900">linkedin.com/in/sindhu-kumari-62a258290</p>
               </div>
-            </motion.div>
+            </a>
 
-            <motion.div
-              {...cardVariant}
-              transition={{ duration: .3 }}
-              className="glass card-hover rounded-3xl p-6 flex gap-5"
-            >
-              <Link className="text-blue-500 mt-1" />
-
+            <div className="editorial-card rounded-2xl p-5 flex items-center gap-4">
+              <span className="p-3 rounded-xl bg-amber-50 text-[#b45309]">
+                <MapPin className="w-5 h-5" />
+              </span>
               <div>
-                <h3 className="font-semibold text-xl">
-                  LinkedIn
-                </h3>
-
-                <a
-                  href="https://linkedin.com/in/sindhu-kumari-62a258290"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-blue-400 hover:text-cyan-400 transition"
-                >
-                  View Profile
-                </a>
+                <p className="text-xs font-mono text-slate-500">Location</p>
+                <p className="text-sm font-semibold text-slate-900">{profile.location}</p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              {...cardVariant}
-              transition={{ duration: .3 }}
-              className="glass card-hover rounded-3xl p-6 flex gap-5"
-            >
-              <MapPin className="text-blue-500 mt-1" />
-
-              <div>
-                <h3 className="font-semibold text-xl">
-                  Location
-                </h3>
-
-                <p className="text-gray-300">
-                  Rajasthan, India
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Resume */}
-
-            <motion.a
+            <a
               href="/resume.pdf"
               download
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: .95 }}
-              className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl text-white font-semibold shadow-lg transition"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-sm font-semibold py-3.5 rounded-xl shadow-sm transition"
             >
-              <Download size={20} />
-              Download Resume
-            </motion.a>
-
+              <Download className="w-4 h-4" />
+              Download Resume PDF
+            </a>
           </div>
 
-          {/* Right */}
+          {/* Message Form */}
+          <form onSubmit={handleSubmit} className="editorial-card rounded-3xl p-7 sm:p-8 space-y-5">
+            <h2 className="text-xl font-bold font-display text-slate-900">Send a Message</h2>
 
-          <motion.form
-            whileHover={{
-              y: -8,
-              boxShadow: "0px 0px 40px rgba(37,99,235,.25)",
-            }}
-            className="glass rounded-3xl p-8 space-y-6"
-          >
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your Name"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#1e3a8a] focus:bg-white transition"
+              />
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your Email"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#1e3a8a] focus:bg-white transition"
+              />
+            </div>
 
             <input
-              placeholder="Your Name"
-              className="w-full rounded-xl bg-slate-800/70 border border-slate-700 p-4 outline-none focus:border-blue-500 transition"
-            />
-
-            <input
-              placeholder="Your Email"
-              className="w-full rounded-xl bg-slate-800/70 border border-slate-700 p-4 outline-none focus:border-blue-500 transition"
-            />
-
-            <input
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
               placeholder="Subject"
-              className="w-full rounded-xl bg-slate-800/70 border border-slate-700 p-4 outline-none focus:border-blue-500 transition"
+              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#1e3a8a] focus:bg-white transition"
             />
 
             <textarea
               rows={6}
-              placeholder="Your Message"
-              className="w-full rounded-xl bg-slate-800/70 border border-slate-700 p-4 outline-none focus:border-blue-500 transition resize-none"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Tell me about the role, project, or collaboration..."
+              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#1e3a8a] focus:bg-white transition resize-none"
             />
 
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: .96 }}
-              className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 py-4 text-lg font-semibold transition"
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white py-3.5 text-sm font-semibold shadow-sm transition cursor-pointer"
             >
+              <Send className="w-4 h-4" />
               Send Message
-            </motion.button>
-
-          </motion.form>
-
+            </button>
+          </form>
         </div>
-
       </section>
     </PageLayout>
   );

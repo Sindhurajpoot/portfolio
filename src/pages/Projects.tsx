@@ -1,132 +1,78 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Sparkles } from "lucide-react";
 import PageLayout from "../layouts/PageLayout";
 import ProjectCard from "../components/ProjectCard/ProjectCard";
-import { projects } from "../data/projects";
+import ProjectDemoModal from "../components/ProjectDemoModal/ProjectDemoModal";
+import { projects, type ProjectItem } from "../data/projects";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.18,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const cardVariant = {
-  hidden: {
-    opacity: 0,
-    y: 50,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-};
+const FILTERS = ["All", "AI / GenAI", "Computer Vision", "Full-Stack", "Data & Cloud"] as const;
 
 export default function Projects() {
-  const featured = projects.find((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [activeDemo, setActiveDemo] = useState<ProjectItem | null>(null);
+
+  const visible =
+    filter === "All" ? projects : projects.filter((p) => p.category === filter);
+
+  const featured = filter === "All" ? visible.find((p) => p.featured) : undefined;
+  const gridProjects = featured ? visible.filter((p) => p.id !== featured.id) : visible;
 
   return (
     <PageLayout>
-      <section className="max-w-7xl mx-auto px-6">
+      <section className="section-shell pt-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#0f766e]">
+              Projects & Interactive Demos
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-bold font-display text-slate-900 mt-3">
+              Built End to End
+            </h1>
+            <p className="text-slate-600 mt-4 max-w-2xl leading-relaxed">
+              Every project includes an interactive demo preview—explore the Multi-Agent RAG
+              pipeline, autonomous drone landing simulation, code judge, health risk triage, and more.
+            </p>
+          </div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="uppercase tracking-[4px] text-blue-400 font-semibold"
-        >
-          Portfolio
-        </motion.p>
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#0f766e] bg-teal-50 border border-teal-200 px-3.5 py-2 rounded-xl self-start">
+            <Sparkles className="w-4 h-4" />
+            Click “Interactive Demo” on any card
+          </div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .2 }}
-          className="text-6xl font-extrabold mt-6 leading-tight"
-        >
-          Featured
-          <span className="text-blue-500"> Projects.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: .4 }}
-          className="mt-10 text-slate-400 text-xl leading-9 max-w-4xl"
-        >
-          A collection of AI, Machine Learning, Full Stack Development,
-          Product Engineering, Research, and scalable software solutions
-          built to solve real-world problems.
-        </motion.p>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap gap-2 mt-8">
+          {FILTERS.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setFilter(cat)}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                filter === cat
+                  ? "bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
         {/* Featured Project */}
-
         {featured && (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: .6 }}
-            className="mt-24"
-          >
-            <ProjectCard project={featured} />
-          </motion.div>
+          <div className="mt-10">
+            <ProjectCard project={featured} onOpenDemo={setActiveDemo} />
+          </div>
         )}
 
-        {/* Divider */}
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .8 }}
-          className="mt-28 mb-6 text-5xl font-extrabold leading-tight"
-        >
-          More
-          <span className="text-blue-500"> Projects.</span>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="text-slate-400 text-xl leading-9 max-w-4xl mb-14"
-        >
-          Explore additional AI applications, dashboards,
-          research prototypes and full-stack projects.
-        </motion.p>
-
-        {/* Project Grid */}
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid gap-10 lg:grid-cols-2"
-        >
-          {others.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={cardVariant}
-              whileHover={{
-                y: -10,
-                boxShadow:
-                  "0px 0px 45px rgba(37,99,235,.35)",
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
+        {/* Grid */}
+        <div className="grid md:grid-cols-2 gap-6 mt-8">
+          {gridProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} onOpenDemo={setActiveDemo} />
           ))}
-        </motion.div>
-
+        </div>
       </section>
+
+      <ProjectDemoModal project={activeDemo} onClose={() => setActiveDemo(null)} />
     </PageLayout>
   );
 }

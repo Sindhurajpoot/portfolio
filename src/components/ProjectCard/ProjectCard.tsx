@@ -1,178 +1,145 @@
 import { motion } from "framer-motion";
-import { GitBranch, ExternalLink } from "lucide-react";
-import Tilt from "react-parallax-tilt";
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  github: string;
-  demo: string;
-  featured: boolean;
-  tech: string[];
-}
+import { ExternalLink, GitBranch, Play } from "lucide-react";
+import type { ProjectItem } from "../../data/projects";
 
 interface Props {
-  project: Project;
+  project: ProjectItem;
+  onOpenDemo: (project: ProjectItem) => void;
 }
 
-export default function ProjectCard({ project }: Props) {
+const categoryStyle: Record<ProjectItem["category"], string> = {
+  "AI / GenAI": "bg-teal-50 text-teal-800 border-teal-200",
+  "Computer Vision": "bg-blue-50 text-[#1e3a8a] border-blue-200",
+  "Full-Stack": "bg-indigo-50 text-indigo-800 border-indigo-200",
+  "Data & Cloud": "bg-amber-50 text-amber-800 border-amber-200",
+};
+
+export default function ProjectCard({ project, onOpenDemo }: Props) {
   return (
-    <Tilt
-      tiltMaxAngleX={8}
-      tiltMaxAngleY={8}
-      perspective={1200}
-      scale={1.02}
-      transitionSpeed={1800}
-      glareEnable
-      glareMaxOpacity={0.15}
-      glareColor="#ffffff"
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25 }}
+      className={`editorial-card rounded-3xl overflow-hidden flex flex-col ${
+        project.featured ? "lg:grid lg:grid-cols-[1.05fr_1fr]" : ""
+      }`}
     >
-      <motion.div
-        whileHover={{
-          y: -12,
-          scale: 1.01,
-          boxShadow: "0px 20px 60px rgba(37,99,235,.25)",
-        }}
-        transition={{ duration: 0.35 }}
-        className={`
-          glass
-          rounded-3xl
-          overflow-hidden
-          border
-          border-white/10
-          ${
-            project.featured
-              ? "lg:grid lg:grid-cols-2"
-              : ""
-          }
-        `}
-      >
-        {/* Image Section */}
-
-        <div className="relative overflow-hidden">
-
-          {/* Browser Frame */}
-
-          <div className="absolute top-0 left-0 right-0 h-10 bg-slate-900/90 backdrop-blur-md flex items-center px-4 gap-2 z-20">
-
-            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
-
-          </div>
-
-          <motion.img
+      {/* Visual Preview Header */}
+      <div className="relative bg-slate-100 overflow-hidden border-b lg:border-b-0 border-slate-200 flex items-center justify-center min-h-[210px]">
+        {project.image ? (
+          <img
             src={project.image}
             alt={project.title}
-            whileHover={{
-              scale: 1.08,
-              rotate: 1,
-            }}
-            transition={{ duration: 0.5 }}
-            className={`
-              w-full
-              object-cover
-              pt-10
-              ${
-                project.featured
-                  ? "min-h-[430px]"
-                  : "h-72"
-              }
-            `}
+            className={`w-full object-cover ${
+              project.featured ? "h-full min-h-[300px]" : "h-52"
+            }`}
           />
-
-          {/* Gradient Overlay */}
-
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
-
-          {project.featured && (
-            <div className="absolute top-14 left-5 z-30">
-              <span className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                ⭐ Featured
+        ) : (
+          <div className="w-full h-full min-h-[210px] p-6 flex flex-col justify-between bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#1e3a8a] text-white">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
+                {project.category}
               </span>
+              <span className="text-[11px] font-mono text-teal-300">{project.status}</span>
             </div>
-          )}
+            <div className="my-4">
+              <p className="text-xs font-mono text-blue-200/90 mb-1">Interactive Blueprint</p>
+              <p className="text-2xl font-display font-bold leading-tight">{project.title}</p>
+            </div>
+            <div className="flex items-center justify-between text-[11px] font-mono text-slate-300">
+              <span>{project.metrics}</span>
+              <button
+                onClick={() => onOpenDemo(project)}
+                className="inline-flex items-center gap-1.5 text-teal-300 hover:text-white transition cursor-pointer"
+              >
+                <Play className="w-3.5 h-3.5" />
+                Launch Demo
+              </button>
+            </div>
+          </div>
+        )}
 
-        </div>
+        {/* Top badges on image cards */}
+        {project.image && (
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+            <span
+              className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border backdrop-blur-sm bg-white/90 ${
+                categoryStyle[project.category]
+              }`}
+            >
+              {project.category}
+            </span>
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-900/80 text-white backdrop-blur-sm">
+              {project.metrics}
+            </span>
+          </div>
+        )}
+      </div>
 
-        {/* Content */}
+      {/* Content */}
+      <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            {project.featured && (
+              <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#eff6ff] text-[#1e3a8a] border border-blue-200">
+                Featured
+              </span>
+            )}
+            <span className="text-xs font-medium text-slate-500">{project.status}</span>
+          </div>
 
-        <div className="p-10 flex flex-col justify-center">
-
-          <h2 className="text-4xl font-black gradient-text">
+          <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900 leading-snug">
             {project.title}
-          </h2>
+          </h3>
 
-          <p className="mt-6 text-gray-300 leading-8 tracking-wide">
+          <p className="text-sm text-slate-600 mt-3 leading-relaxed">
             {project.description}
           </p>
 
-          {/* Tech Stack */}
-
-          <div className="flex flex-wrap gap-3 mt-8">
-
+          <div className="flex flex-wrap gap-1.5 mt-5">
             {project.tech.map((tech) => (
-
-              <motion.span
+              <span
                 key={tech}
-                whileHover={{
-                  scale: 1.08,
-                  y: -2,
-                }}
-                className="glass px-4 py-2 rounded-full text-sm text-cyan-300 border border-cyan-400/20"
+                className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"
               >
                 {tech}
-              </motion.span>
-
+              </span>
             ))}
-
           </div>
-
-          {/* Buttons */}
-
-          <div className="flex flex-wrap gap-5 mt-10">
-
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{
-                scale: 1.05,
-                y: -2,
-              }}
-              whileTap={{
-                scale: 0.95,
-              }}
-              className="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-xl flex items-center gap-2 font-semibold shadow-lg"
-            >
-              <GitBranch size={18} />
-              GitHub
-            </motion.a>
-
-            <motion.a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{
-                scale: 1.05,
-                y: -2,
-              }}
-              whileTap={{
-                scale: 0.95,
-              }}
-              className="glass border border-blue-500 px-6 py-3 rounded-xl flex items-center gap-2 font-semibold hover:border-cyan-400 transition"
-            >
-              <ExternalLink size={18} />
-              Live Demo
-            </motion.a>
-
-          </div>
-
         </div>
 
-      </motion.div>
-    </Tilt>
+        {/* Actions */}
+        <div className="flex flex-wrap items-center gap-2.5 mt-6 pt-5 border-t border-slate-100">
+          <button
+            onClick={() => onOpenDemo(project)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-semibold transition shadow-sm cursor-pointer"
+          >
+            <Play className="w-3.5 h-3.5" />
+            Interactive Demo
+          </button>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-xs font-semibold transition"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Live Site
+            </a>
+          )}
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+          >
+            <GitBranch className="w-3.5 h-3.5" />
+            Code
+          </a>
+        </div>
+      </div>
+    </motion.article>
   );
 }

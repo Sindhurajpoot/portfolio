@@ -1,149 +1,68 @@
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
 import PageLayout from "../layouts/PageLayout";
-
-const experiences = [
-  {
-    company: "IIT Delhi",
-    role: "Research Intern",
-    period: "June 2025 – September 2025",
-    description:
-      "Worked on Adi-Vaani, India's first Adivasi speech translation application using Large Language Models, Hugging Face Transformers, Prompt Engineering, Python, SQL, and Label Studio. Contributed to multilingual speech processing and AI-driven language technologies."
-  },
-  {
-    company: "Mechatron Technologies",
-    role: "Data Entry & Lead Generation Intern",
-    period: "June 2025 – September 2025",
-    description:
-      "Managed structured datasets, optimized Excel-based lead tracking, generated business leads, and improved reporting workflows through data cleaning and analytical dashboards."
-  }
-];
-
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.25,
-    },
-  },
-};
-
-const item = {
-  hidden: {
-    opacity: 0,
-    x: -60,
-  },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-};
+import { experiences } from "../data/profile";
 
 export default function Experience() {
   return (
     <PageLayout>
-      <section className="section">
+      <section className="section-shell pt-8">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#1e3a8a]">
+          Experience
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold font-display text-slate-900 mt-3">
+          Professional Journey
+        </h1>
+        <p className="text-slate-600 mt-4 max-w-2xl leading-relaxed">
+          Internships spanning Generative AI engineering, low-resource multilingual NLP research
+          at IIT Delhi, and data analytics with Power BI dashboards.
+        </p>
 
-        {/* Heading */}
+        <div className="relative mt-12 space-y-6 before:hidden sm:before:block before:content-[''] before:absolute before:left-[23px] before:top-4 before:bottom-4 before:w-[2px] before:bg-slate-200">
+          {experiences.map((exp) => (
+            <div key={exp.id} className="relative sm:pl-16">
+              <span className="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-2xl bg-[#1e3a8a] text-white items-center justify-center shadow-md">
+                <Briefcase className="w-5 h-5" />
+              </span>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .7 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
+              <div className="editorial-card rounded-3xl p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-[#0f766e] border border-teal-200">
+                    {exp.badge}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {exp.period}
+                  </span>
+                </div>
 
-          <p className="text-blue-400 uppercase tracking-[0.3em] font-semibold">
-            Experience
-          </p>
-
-          <h2 className="text-5xl lg:text-6xl font-black mt-5">
-            Professional Journey
-          </h2>
-
-          <p className="text-gray-300 leading-8 tracking-wide max-w-3xl mx-auto mt-8">
-            My professional experience includes AI research,
-            full-stack development, data analytics,
-            and product-focused engineering.
-          </p>
-
-        </motion.div>
-
-        {/* Timeline */}
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="relative mt-24"
-        >
-
-          {/* Timeline Line */}
-
-          <div className="absolute left-6 top-0 bottom-0 w-[3px] bg-gradient-to-b from-blue-500 via-cyan-500 to-violet-500 rounded-full" />
-
-          {experiences.map((exp, index) => (
-
-            <motion.div
-              key={index}
-              variants={item}
-              whileHover={{
-                y: -10,
-                boxShadow: "0px 0px 45px rgba(37,99,235,.35)"
-              }}
-              className="relative pl-24 pb-16"
-            >
-
-              {/* Timeline Dot */}
-
-              <motion.div
-                animate={{
-                  scale: [1, 1.15, 1],
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 2,
-                }}
-                className="absolute left-0 top-3 w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center shadow-xl"
-              >
-
-                <Briefcase size={20} />
-
-              </motion.div>
-
-              {/* Card */}
-
-              <div className="glass rounded-3xl p-8 card-hover">
-
-                <span className="text-blue-400 font-semibold">
-                  {exp.period}
-                </span>
-
-                <h3 className="text-3xl font-bold mt-3">
+                <h2 className="text-2xl font-bold font-display text-slate-900 mt-4">
                   {exp.role}
-                </h3>
+                </h2>
+                <p className="text-sm font-semibold text-[#1e3a8a] mt-1">{exp.company}</p>
 
-                <h4 className="text-cyan-300 mt-2 text-lg">
-                  {exp.company}
-                </h4>
+                <ul className="mt-5 space-y-3">
+                  {exp.highlights.map((bullet, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#0f766e] shrink-0 mt-1" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                <p className="text-gray-300 leading-8 tracking-wide mt-6">
-                  {exp.description}
-                </p>
-
+                <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-100">
+                  {exp.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-            </motion.div>
-
+            </div>
           ))}
-
-        </motion.div>
-
+        </div>
       </section>
     </PageLayout>
   );

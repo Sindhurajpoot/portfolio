@@ -1,119 +1,59 @@
-import { motion } from "framer-motion";
 import PageLayout from "../layouts/PageLayout";
-import { skillCategories } from "../data/skills";
+import { skillCategories, type SkillCategory } from "../data/skills";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.18,
-    },
-  },
+const pillColors: Record<SkillCategory["accent"], string> = {
+  blue: "bg-blue-50 text-[#1e3a8a] border-blue-200",
+  teal: "bg-teal-50 text-[#0f766e] border-teal-200",
+  indigo: "bg-indigo-50 text-indigo-800 border-indigo-200",
+  slate: "bg-slate-100 text-slate-700 border-slate-200",
+  amber: "bg-amber-50 text-amber-800 border-amber-200",
 };
 
-const cardVariant = {
-  hidden: {
-    opacity: 0,
-    y: 50,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
+const barColors: Record<SkillCategory["accent"], string> = {
+  blue: "bg-[#1e3a8a]",
+  teal: "bg-[#0f766e]",
+  indigo: "bg-indigo-700",
+  slate: "bg-slate-700",
+  amber: "bg-amber-600",
 };
 
 export default function Skills() {
   return (
     <PageLayout>
-      <section className="max-w-7xl mx-auto px-6 py-10">
+      <section className="section-shell pt-8">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#1e3a8a]">
+          Capabilities
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold font-display text-slate-900 mt-3">
+          Skills & Technologies
+        </h1>
+        <p className="text-slate-600 mt-4 max-w-2xl leading-relaxed">
+          Structured directly from my latest resume across Data Analytics, AI/ML, Software
+          Engineering, Cloud/Automation, and core professional strengths.
+        </p>
 
-        {/* Heading */}
+        <div className="grid md:grid-cols-2 gap-6 mt-12">
+          {skillCategories.map((cat) => (
+            <div key={cat.title} className="editorial-card rounded-3xl p-7 flex flex-col justify-between">
+              <div>
+                <div className={`w-10 h-1 rounded-full ${barColors[cat.accent]} mb-4`} />
+                <h2 className="text-xl font-bold font-display text-slate-900">{cat.title}</h2>
+                <p className="text-xs text-slate-500 mt-1.5">{cat.subtitle}</p>
+              </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="text-blue-400 uppercase tracking-[4px] font-semibold">
-            MY EXPERTISE
-          </p>
-
-          <h1 className="text-5xl md:text-6xl font-black mt-4 gradient-text">
-            Skills & Technologies
-          </h1>
-
-          <p className="mt-8 text-gray-300 leading-8 tracking-wide text-lg max-w-3xl">
-            Technologies and tools I use to design scalable AI systems,
-            build modern web applications, and solve real-world engineering
-            problems.
-          </p>
-        </motion.div>
-
-        {/* Skills Grid */}
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid lg:grid-cols-2 gap-10 mt-20"
-        >
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariant}
-              whileHover={{
-                y: -10,
-                boxShadow: "0px 0px 45px rgba(37,99,235,.35)",
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-              className="glass rounded-3xl p-8 border border-white/10"
-            >
-              <h2 className="text-3xl font-bold mb-10">
-                {category.title}
-              </h2>
-
-              {category.skills.map((skill) => (
-                <div key={skill.name} className="mb-8">
-
-                  <div className="flex justify-between items-center mb-3">
-
-                    <span className="text-lg font-medium">
-                      {skill.name}
-                    </span>
-
-                    <span className="text-blue-400 font-semibold">
-                      {skill.level}%
-                    </span>
-
-                  </div>
-
-                  <div className="w-full h-3 rounded-full bg-slate-700 overflow-hidden">
-
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 1.2,
-                        ease: "easeOut",
-                      }}
-                      className="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-500"
-                    />
-
-                  </div>
-
-                </div>
-              ))}
-            </motion.div>
+              <div className="flex flex-wrap gap-2 mt-6">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className={`text-xs font-medium px-3 py-1.5 rounded-xl border ${pillColors[cat.accent]}`}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-        </motion.div>
-
+        </div>
       </section>
     </PageLayout>
   );

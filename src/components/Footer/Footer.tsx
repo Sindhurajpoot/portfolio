@@ -1,73 +1,62 @@
-import { GitBranch, Link, Mail, Download } from "lucide-react";
-import { motion } from "framer-motion";
+import { GitBranch, Link2, Mail, Download } from "lucide-react";
+import { profile } from "../../data/profile";
 
 export default function Footer() {
   return (
-    <footer className="mt-32 border-t border-slate-800">
+    <footer className="mt-24 border-t border-slate-200 bg-white/70">
+      <div className="section-shell py-14">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">
+              Let’s build thoughtful, data-driven products.
+            </h2>
+            <p className="text-sm text-slate-600 mt-2">
+              Open to Graduate Engineer Trainee, Data Analytics, AI/ML, and Full-Stack roles.
+            </p>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-20">
-
-        <motion.h2
-          initial={{opacity:0,y:30}}
-          whileInView={{opacity:1,y:0}}
-          viewport={{once:true}}
-          className="text-5xl font-bold text-center"
-        >
-          Let's Build Something Amazing.
-        </motion.h2>
-
-        <p className="text-center text-gray-300 leading-8 tracking-wide mt-6">
-          Open to AI Engineering, Product Technical Analyst,
-          and Full Stack opportunities.
-        </p>
-
-        <div className="flex justify-center gap-8 mt-12">
-
-          <motion.a
-            whileHover={{scale:1.15,y:-5}}
-            href="mailto:rajpootsindhu2411@gmail.com"
-            className="glass p-4 rounded-full"
-          >
-            <Mail size={22}/>
-          </motion.a>
-
-          <motion.a
-            whileHover={{scale:1.15,y:-5}}
-            href="https://github.com/Sindhurajpoot"
-            target="_blank"
-            rel="noreferrer"
-            className="glass p-4 rounded-full"
-          >
-            <GitBranch size={22}/>
-          </motion.a>
-
-          <motion.a
-            whileHover={{scale:1.15,y:-5}}
-            href="https://linkedin.com/in/sindhu-kumari-62a258290"
-            target="_blank"
-            rel="noreferrer"
-            className="glass p-4 rounded-full"
-          >
-            <Link size={22}/>
-          </motion.a>
-
-          <motion.a
-            whileHover={{scale:1.15,y:-5}}
-            href="/resume.pdf"
-            download
-            className="glass p-4 rounded-full"
-          >
-            <Download size={22}/>
-          </motion.a>
-
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              className="p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#1e3a8a] hover:border-[#1e3a8a]/40 transition"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#1e3a8a] hover:border-[#1e3a8a]/40 transition"
+            >
+              <GitBranch className="w-5 h-5" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#1e3a8a] hover:border-[#1e3a8a]/40 transition"
+            >
+              <Link2 className="w-5 h-5" />
+            </a>
+            <a
+              href="/resume.pdf"
+              download
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#1e3a8a] text-white text-sm font-semibold hover:bg-[#1d4ed8] transition"
+            >
+              <Download className="w-4 h-4" />
+              Resume PDF
+            </a>
+          </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-16 pt-8 text-center text-gray-400">
-          © 2026 Sindhu Kumari • Built with React, TypeScript & Tailwind CSS
+        <div className="border-t border-slate-200 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
+          <span>© 2026 {profile.name} · {profile.location}</span>
+          <span>{profile.email} · {profile.phone}</span>
         </div>
-
       </div>
-
     </footer>
   );
 }

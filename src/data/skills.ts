@@ -1,44 +1,91 @@
-export const skillCategories = [
+export interface SkillCategory {
+  title: string;
+  subtitle: string;
+  accent: "blue" | "teal" | "slate" | "amber" | "indigo";
+  skills: string[];
+}
+
+export const skillCategories: SkillCategory[] = [
   {
-    title: "Artificial Intelligence",
+    title: "Data Analytics & Visualization",
+    subtitle: "Turning raw structured datasets into executive-ready insights",
+    accent: "blue",
     skills: [
-      { name: "Machine Learning", level: 90 },
-      { name: "Deep Learning", level: 85 },
-      { name: "LLMs", level: 90 },
-      { name: "Prompt Engineering", level: 92 },
-      { name: "Computer Vision", level: 85 },
+      "Power BI",
+      "Excel",
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Dashboards",
+      "Performance Reporting",
+      "Data Cleaning & Validation",
     ],
   },
-
   {
-    title: "Frontend",
+    title: "AI / Machine Learning",
+    subtitle: "End-to-end modeling, computer vision, and generative AI systems",
+    accent: "teal",
     skills: [
-      { name: "React", level: 90 },
-      { name: "TypeScript", level: 88 },
-      { name: "Tailwind CSS", level: 92 },
-      { name: "HTML/CSS", level: 95 },
-      { name: "JavaScript", level: 90 },
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "Computer Vision",
+      "CNNs",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "OpenCV",
+      "LLMs",
+      "RAG",
+      "Hugging Face",
     ],
   },
-
   {
-    title: "Backend",
+    title: "Programming & Software Development",
+    subtitle: "Strong CS fundamentals paired with full-stack product delivery",
+    accent: "indigo",
     skills: [
-      { name: "Node.js", level: 88 },
-      { name: "Express.js", level: 87 },
-      { name: "REST APIs", level: 90 },
-      { name: "JWT", level: 85 },
+      "Python",
+      "SQL",
+      "C",
+      "C++",
+      "JavaScript",
+      "Data Structures & Algorithms",
+      "OOP",
+      "REST APIs",
+      "FastAPI",
+      "React.js",
+      "Node.js",
     ],
   },
-
   {
-    title: "Database & Tools",
+    title: "Automation & Cloud Tools",
+    subtitle: "Reliable pipelines, containerized deployments, and developer tooling",
+    accent: "slate",
     skills: [
-      { name: "MongoDB", level: 88 },
-      { name: "SQL", level: 90 },
-      { name: "Git/GitHub", level: 92 },
-      { name: "Docker", level: 82 },
-      { name: "Postman", level: 90 },
+      "Python Scripting",
+      "Automated Data Pipelines",
+      "JWT Authentication",
+      "Docker",
+      "Git / GitHub",
+      "AWS",
+      "GCP",
+      "Linux",
+      "CI/CD Fundamentals",
+    ],
+  },
+  {
+    title: "Professional Skills",
+    subtitle: "Bridging technical execution and clear stakeholder communication",
+    accent: "amber",
+    skills: [
+      "Analytical Thinking",
+      "Problem Solving",
+      "Clear Communication",
+      "Teamwork",
+      "Ownership",
+      "Learning Agility",
     ],
   },
 ];

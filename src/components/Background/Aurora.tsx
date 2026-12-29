@@ -1,55 +1,23 @@
-import { motion } from "framer-motion";
-
 export default function Aurora() {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden">
-
-      <motion.div
-        animate={{
-          x: [0, 120, -80, 0],
-          y: [0, -120, 80, 0],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute top-0 left-0 w-[700px] h-[700px] rounded-full
-        bg-blue-600/20 blur-[140px]"
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors duration-300"
+      style={{ backgroundColor: "var(--bg)" }}
+    >
+      <div className="absolute inset-0 bg-editorial-grid opacity-75" />
+      <div
+        className="absolute -top-40 -left-32 w-[560px] h-[560px] rounded-full blur-[120px]"
+        style={{ background: "radial-gradient(circle, rgba(29,78,216,0.14), transparent 70%)" }}
       />
-
-      <motion.div
-        animate={{
-          x: [0, -150, 100, 0],
-          y: [0, 120, -60, 0],
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute bottom-0 right-0 w-[650px] h-[650px]
-        rounded-full bg-violet-600/20 blur-[150px]"
+      <div
+        className="absolute top-1/3 -right-40 w-[520px] h-[520px] rounded-full blur-[120px]"
+        style={{ background: "radial-gradient(circle, rgba(15,118,110,0.12), transparent 70%)" }}
       />
-
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-        }}
-        className="absolute left-1/2 top-1/2
-        w-[500px]
-        h-[500px]
-        -translate-x-1/2
-        -translate-y-1/2
-        rounded-full
-        bg-cyan-500/10
-        blur-[140px]"
+      <div
+        className="absolute -bottom-32 left-1/3 w-[480px] h-[480px] rounded-full blur-[120px]"
+        style={{ background: "radial-gradient(circle, rgba(217,119,6,0.07), transparent 70%)" }}
       />
-
     </div>
   );
 }

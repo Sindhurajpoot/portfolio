@@ -1,97 +1,101 @@
-import { motion } from "framer-motion";
+import { GraduationCap, Languages, MapPin, Download } from "lucide-react";
 import PageLayout from "../layouts/PageLayout";
-
-const stats = [
-  {
-    number: "8.08",
-    label: "CGPA",
-  },
-  {
-    number: "15+",
-    label: "Projects",
-  },
-  {
-    number: "2",
-    label: "Research Internships",
-  },
-  {
-    number: "Top 0.02%",
-    label: "AlgoUniversity Fellow",
-  },
-];
+import { profile } from "../data/profile";
 
 export default function About() {
   return (
     <PageLayout>
-      <section className="max-w-7xl mx-auto px-6">
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="uppercase tracking-[4px] text-blue-400 font-semibold"
-        >
+      <section className="section-shell pt-8">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#0f766e]">
           About Me
-        </motion.p>
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold font-display text-slate-900 mt-3 max-w-3xl leading-tight">
+          Turning data & AI research into clear, reliable products.
+        </h1>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .2 }}
-          className="text-6xl font-extrabold mt-6 leading-tight"
-        >
-          Turning Ideas into
-          <span className="text-blue-500"> AI Products.</span>
-        </motion.h1>
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-8 mt-10 items-start">
+          <div className="editorial-card rounded-3xl p-7 sm:p-9 space-y-5 text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">
+              {profile.summary}
+            </p>
+            <p className="text-sm sm:text-base">
+              I have developed AI/ML systems end to end—from multi-agent RAG assistants and
+              computer vision pipelines to full-stack coding judges and Power BI dashboards—while
+              interning across Generative AI, academic research at IIT Delhi, and data analytics.
+            </p>
+            <p className="text-sm sm:text-base">
+              I enjoy learning quickly, communicating technical insights clearly for non-technical
+              stakeholders, and taking strong ownership from problem definition to deployment.
+            </p>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: .4 }}
-          className="mt-10 text-slate-400 text-xl leading-9 max-w-4xl"
-        >
-          I'm Sindhu Kumari, an Artificial Intelligence & Machine Learning
-          undergraduate passionate about building AI-driven products that solve
-          real-world problems.
+            <div className="pt-4">
+              <a
+                href="/resume.pdf"
+                download
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition"
+              >
+                <Download className="w-4 h-4" />
+                Download Full Resume
+              </a>
+            </div>
+          </div>
 
-          During my internship at IIT Delhi, I worked on India's first Adivasi
-          speech translation platform using Large Language Models, Prompt
-          Engineering and Hugging Face Transformers.
+          {/* Education & Profile Card */}
+          <div className="space-y-4">
+            <div className="editorial-card rounded-3xl p-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="p-2.5 rounded-xl bg-[#eff6ff] text-[#1e3a8a]">
+                  <GraduationCap className="w-5 h-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-mono text-slate-500">Education</p>
+                  <p className="text-sm font-bold text-slate-900">{profile.period}</p>
+                </div>
+              </div>
+              <div>
+                <h2 className="text-lg font-bold font-display text-slate-900">
+                  B.Tech, Artificial Intelligence & Machine Learning
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">{profile.college}</p>
+                <span className="inline-block mt-3 text-xs font-mono font-semibold px-3 py-1 rounded-full bg-teal-50 text-[#0f766e] border border-teal-200">
+                  CGPA {profile.cgpa}
+                </span>
+              </div>
+            </div>
 
-          I enjoy combining AI, software engineering and product thinking to
-          create scalable applications with measurable impact.
-        </motion.p>
+            <div className="editorial-card rounded-2xl p-5 flex items-center gap-3">
+              <span className="p-2 rounded-xl bg-slate-100 text-slate-700">
+                <Languages className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-[11px] font-mono text-slate-500">Languages</p>
+                <p className="text-sm font-semibold text-slate-900">
+                  {profile.languages.join(" · ")}
+                </p>
+              </div>
+            </div>
 
-        <div className="grid md:grid-cols-4 gap-8 mt-24">
-
-          {stats.map((item, index) => (
-
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: index * .2,
-              }}
-              whileHover={{
-                scale: 1.05,
-              }}
-              className="glass rounded-2xl p-8 border border-white/10 card-hover"
-            >
-
-              <h2 className="text-5xl font-bold text-blue-500">
-                {item.number}
-              </h2>
-
-              <p className="mt-4 text-slate-400">
-                {item.label}
-              </p>
-
-            </motion.div>
-
-          ))}
-
+            <div className="editorial-card rounded-2xl p-5 flex items-center gap-3">
+              <span className="p-2 rounded-xl bg-slate-100 text-slate-700">
+                <MapPin className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-[11px] font-mono text-slate-500">Location</p>
+                <p className="text-sm font-semibold text-slate-900">{profile.location}</p>
+              </div>
+            </div>
+          </div>
         </div>
 
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          {profile.stats.map((s) => (
+            <div key={s.label} className="editorial-card rounded-2xl p-6">
+              <p className="text-3xl font-bold font-display text-[#1e3a8a]">{s.value}</p>
+              <p className="text-sm font-semibold text-slate-900 mt-1">{s.label}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{s.sub}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </PageLayout>
   );
