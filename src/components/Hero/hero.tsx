@@ -19,7 +19,7 @@ export default function Hero({ onOpenFeaturedDemo }: HeroProps) {
           transition={{ duration: 0.55 }}
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-medium text-slate-700 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#0f766e] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#0f766e] pulse-dot" />
             Open to Graduate Engineer Trainee · Data, AI/ML & Software
           </div>
 
@@ -128,12 +128,12 @@ export default function Hero({ onOpenFeaturedDemo }: HeroProps) {
             </div>
 
             {/* Floating credential pills */}
-            <div className="absolute -left-4 bottom-8 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-lg">
+            <div className="absolute -left-4 bottom-8 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-lg float-gentle">
               <p className="text-[11px] font-mono text-slate-500">IIT Delhi · MISN Lab</p>
               <p className="text-xs font-bold text-[#1e3a8a]">Research Intern</p>
             </div>
 
-            <div className="absolute -right-3 top-10 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-lg">
+            <div className="absolute -right-3 top-10 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-lg float-gentle-delayed">
               <p className="text-[11px] font-mono text-slate-500">AlgoUniversity</p>
               <p className="text-xs font-bold text-[#0f766e]">Top 0.02% Fellow</p>
             </div>
