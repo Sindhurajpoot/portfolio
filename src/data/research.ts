@@ -56,6 +56,18 @@ export const achievements = [
     tag: "Hackathon",
     link: "https://kabadiwala-connect-h7ot.onrender.com/index.html",
   },
+  {
+    title: "Social Winter & Summer of Code",
+    metric: "Contributor",
+    detail: "Open-source contributor in Social Winter of Code 2025–26 and Social Summer of Code Season 5.",
+    tag: "Open Source",
+  },
+  {
+    title: "Taksh 2.0 (2025)",
+    metric: "Gold & Silver",
+    detail: "Gold Medal in Kabaddi and Silver Medal in Cricket at Taksh 2.0 (2025).",
+    tag: "Athletics",
+  },
 ];
 
 export const certifications = [

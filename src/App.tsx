@@ -8,6 +8,7 @@ import GojoNavbar from "./components/Gojo/GojoNavbar";
 import ChapterIntro from "./components/Gojo/ChapterIntro";
 import ChapterBattle from "./components/Gojo/ChapterBattle";
 import ChapterDomain from "./components/Gojo/ChapterDomain";
+import InfinityLoader from "./components/Gojo/InfinityLoader";
 import MeetDeveloperModal from "./components/MeetDeveloperModal/MeetDeveloperModal";
 import ProjectDemoModal from "./components/ProjectDemoModal/ProjectDemoModal";
 import ResumeModal from "./components/ResumeModal/ResumeModal";
@@ -31,7 +32,13 @@ const SECTION_IDS = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const [showLoader, setShowLoader] = useState(true);
   const [developerOpen, setDeveloperOpen] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setShowLoader(false), 1350);
+    return () => clearTimeout(t);
+  }, []);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState<ProjectItem | null>(null);
@@ -80,6 +87,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <div className="min-h-screen bg-[#050510] text-[#f8fafc] selection:bg-[#7c3aed] selection:text-white">
+          {showLoader && <InfinityLoader />}
           <ScrollControls />
           <Toaster position="bottom-right" />
 
@@ -95,7 +103,7 @@ export default function App() {
               onNavigate={navigateTo}
               onOpenDeveloper={() => setDeveloperOpen(true)}
             />
-            <ChapterBattle />
+            <ChapterBattle onContinue={() => navigateTo("about")} />
             <ChapterDomain
               onOpenDemo={(project) => setActiveDemo(project)}
               onOpenResume={() => setResumeOpen(true)}

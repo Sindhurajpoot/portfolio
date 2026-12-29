@@ -69,7 +69,7 @@ export default function MeetDeveloperModal({ open, onClose }: Props) {
               {/* Actual personal photograph */}
               <div className="relative rounded-3xl bg-gradient-to-b from-slate-100 via-blue-50/70 to-slate-200/80 border border-slate-200 pt-6 px-4 overflow-hidden">
                 <img
-                  src="/profile.png"
+                  src="/images/sindhu-profile.png"
                   alt="Sindhu Kumari"
                   className="w-full h-[380px] object-contain object-bottom mx-auto"
                 />
@@ -138,7 +138,7 @@ export default function MeetDeveloperModal({ open, onClose }: Props) {
                     GitHub
                   </a>
                   <a
-                    href="https://www.hackerrank.com/"
+                    href="https://www.hackerrank.com/profile/sindhurajpoot26"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition"

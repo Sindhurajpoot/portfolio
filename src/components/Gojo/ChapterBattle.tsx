@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Brain, Code2, FlaskConical } from "lucide-react";
+import { ArrowDown, Brain, Code2, Sparkles } from "lucide-react";
 import EnergyParticles from "./EnergyParticles";
 
 const PILLARS = [
@@ -7,46 +7,50 @@ const PILLARS = [
     title: "ARTIFICIAL INTELLIGENCE",
     icon: Brain,
     accent: "blue" as const,
-    subtitle: "ML · Deep Learning · LLMs · RAG",
+    subtitle: "Machine Learning | Deep Learning | NLP | Computer Vision",
     description:
-      "Building end-to-end intelligent systems — from Multi-Agent RAG assistants and CNN emotion models to YOLO + LSTM autonomous drone vision pipelines.",
+      "Building end-to-end intelligent systems — from CNN facial emotion recognition and traffic detection to Multi-Agent RAG assistants and autonomous drone vision pipelines.",
   },
   {
-    title: "SOFTWARE ENGINEERING",
+    title: "ENGINEERING",
     icon: Code2,
     accent: "purple" as const,
-    subtitle: "Python · FastAPI · React · Node.js",
+    subtitle: "Python | C++ | SQL | Problem Solving",
     description:
-      "Architecting scalable full-stack platforms, REST APIs, Dockerized execution environments, JWT-authenticated services, and Cloud Run deployments.",
+      "Architecting reliable APIs, data pipelines, Dockerized coding judges, and scalable software backed by strong CS fundamentals and algorithmic thinking.",
   },
   {
-    title: "INNOVATION & RESEARCH",
-    icon: FlaskConical,
+    title: "INNOVATION",
+    icon: Sparkles,
     accent: "dual" as const,
-    subtitle: "IIT Delhi · NLP · Power BI Analytics",
+    subtitle: "Generative AI | LLMs | Research | Real-world Applications",
     description:
-      "Curating multilingual low-resource datasets at MISN Lab, IIT Delhi, evaluating LLM outputs, and turning complex data into clear stakeholder insights.",
+      "Advancing low-resource multilingual translation at MISN Lab (IIT Delhi) and building Gemini-powered tools for personalized learning and job-pipeline automation.",
   },
 ];
 
-export default function ChapterBattle() {
+interface Props {
+  onContinue: () => void;
+}
+
+export default function ChapterBattle({ onContinue }: Props) {
   return (
     <section
       id="battle"
       className="relative min-h-screen flex items-center py-28 overflow-hidden border-y border-[#00c8ff]/15"
     >
-      {/* Supplied Gojo battle background */}
+      {/* Page 02 supplied Gojo battle image */}
       <div className="absolute inset-0">
         <img
-          src="/gojo/gojo-battle.jpg"
-          alt="Blue versus purple anime energy clash"
+          src="/images/gojo-battle.jpg"
+          alt="Gojo action battle scene with blue and purple energy"
           className="w-full h-full object-cover object-center opacity-55"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(100deg, rgba(5,5,16,0.92) 0%, rgba(8,13,36,0.72) 50%, rgba(5,5,16,0.92) 100%)",
+              "linear-gradient(100deg, rgba(5,5,16,0.92) 0%, rgba(8,13,36,0.7) 50%, rgba(5,5,16,0.92) 100%)",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-transparent to-[#050510]" />
@@ -72,12 +76,12 @@ export default function ChapterBattle() {
         className="absolute inset-0 w-full h-full opacity-45 pointer-events-none"
       >
         <defs>
-          <linearGradient id="waveBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="waveBlue2" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#00c8ff" stopOpacity="0" />
             <stop offset="45%" stopColor="#00c8ff" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="wavePurple" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="wavePurple2" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#7c3aed" stopOpacity="0" />
             <stop offset="55%" stopColor="#a855f7" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#00c8ff" stopOpacity="0" />
@@ -86,7 +90,7 @@ export default function ChapterBattle() {
         <motion.path
           d="M 0 180 Q 300 60 600 200 T 1200 180"
           fill="none"
-          stroke="url(#waveBlue)"
+          stroke="url(#waveBlue2)"
           strokeWidth="2.5"
           initial={{ pathLength: 0.2, opacity: 0.3 }}
           whileInView={{ pathLength: 1, opacity: 0.9 }}
@@ -96,7 +100,7 @@ export default function ChapterBattle() {
         <motion.path
           d="M 0 240 Q 320 350 600 200 T 1200 220"
           fill="none"
-          stroke="url(#wavePurple)"
+          stroke="url(#wavePurple2)"
           strokeWidth="2.5"
           initial={{ pathLength: 0.2, opacity: 0.3 }}
           whileInView={{ pathLength: 1, opacity: 0.9 }}
@@ -105,7 +109,6 @@ export default function ChapterBattle() {
         />
       </svg>
 
-      {/* Moving Light Streaks */}
       <div
         aria-hidden="true"
         className="energy-streak absolute top-[22%] left-0 w-[35%] h-[2px] bg-gradient-to-r from-transparent via-[#00c8ff] to-transparent pointer-events-none"
@@ -128,7 +131,7 @@ export default function ChapterBattle() {
           className="text-center max-w-3xl mx-auto"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#a855f7]/40 bg-[#080d24]/80 text-[11px] font-mono uppercase tracking-[0.22em] text-[#a855f7]">
-            Chapter II · Blue vs Purple
+            Page 02 · Battle Arena — The Limitless
           </span>
 
           <h2 className="mt-6 text-4xl sm:text-6xl font-bold font-display tracking-tight">
@@ -138,20 +141,19 @@ export default function ChapterBattle() {
           </h2>
 
           <p className="mt-5 text-base sm:text-xl text-slate-200/90 leading-relaxed">
-            “Turning ideas into intelligent solutions through technology.”
+            Turning ideas into intelligent solutions through technology.
           </p>
         </motion.div>
 
-        {/* Three Animated Identity Cards */}
         <div className="grid md:grid-cols-3 gap-6 mt-14">
           {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             const ringStyle =
               pillar.accent === "blue"
-                ? "border-[#00c8ff]/35 hover:border-[#00c8ff] shadow-[0_0_24px_rgba(0,200,255,0.12)]"
+                ? "border-[#00c8ff]/35 hover:border-[#00c8ff]"
                 : pillar.accent === "purple"
-                ? "border-[#a855f7]/35 hover:border-[#a855f7] shadow-[0_0_24px_rgba(168,85,247,0.14)]"
-                : "border-[#7c3aed]/40 hover:border-[#00c8ff] shadow-[0_0_26px_rgba(124,58,237,0.18)]";
+                ? "border-[#a855f7]/35 hover:border-[#a855f7]"
+                : "border-[#7c3aed]/40 hover:border-[#00c8ff]";
 
             const iconBg =
               pillar.accent === "blue"
@@ -173,18 +175,28 @@ export default function ChapterBattle() {
                 <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-5 ${iconBg}`}>
                   <Icon className="w-6 h-6" />
                 </span>
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#00c8ff] mb-2">
-                  {pillar.subtitle}
-                </p>
                 <h3 className="text-xl font-bold font-display text-[#f8fafc] tracking-wide">
                   {pillar.title}
                 </h3>
+                <p className="text-[11px] font-mono text-[#00c8ff] mt-2 leading-relaxed">
+                  {pillar.subtitle}
+                </p>
                 <p className="text-sm text-slate-300 mt-3 leading-relaxed">
                   {pillar.description}
                 </p>
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-14 flex justify-center">
+          <button
+            onClick={onContinue}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl btn-hollow-purple text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase cursor-pointer"
+          >
+            Continue Exploring
+            <ArrowDown className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

@@ -77,17 +77,17 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
         }}
       />
 
-      {/* Chapter 3 Header Banner */}
-      <div className="relative z-10 border-b border-[#00c8ff]/15 py-20 overflow-hidden">
+      {/* Chapter 3 Header Banner — Page 03 supplied Gojo void image */}
+      <div className="relative z-10 border-b border-[#00c8ff]/15 py-24 overflow-hidden">
         <img
-          src="/gojo/infinity-loop.jpg"
-          alt="Electric blue and purple infinity loop"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+          src="/images/gojo-void.jpg"
+          alt="Gojo Domain Expansion Unlimited Void"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#080d24]/70 to-[#050510]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#080d24]/65 to-[#050510]" />
         <div className="relative z-10 section-shell text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#00c8ff]/35 bg-[#080d24]/80 text-[11px] font-mono uppercase tracking-[0.22em] text-[#00c8ff]">
-            Chapter III · Domain Expansion
+            Page 03 · Domain Expansion
           </span>
           <h2 className="mt-5 text-3xl sm:text-5xl font-bold font-display">
             <span className="text-gradient-infinity">MY PROFESSIONAL WORLD</span>
@@ -464,29 +464,53 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
           Education
         </h2>
 
-        <div className="domain-card rounded-3xl p-7 sm:p-9 mt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <span className="p-3.5 rounded-2xl bg-gradient-to-br from-[#2563eb]/30 to-[#7c3aed]/30 border border-[#00c8ff]/35 text-[#00c8ff]">
-              <GraduationCap className="w-7 h-7" />
-            </span>
-            <div>
-              <h3 className="text-2xl font-bold font-display text-white">
-                B.Tech, Artificial Intelligence and Machine Learning
-              </h3>
-              <p className="text-sm text-[#a855f7] font-medium mt-1">{profile.college}</p>
-              <p className="text-xs font-mono text-slate-400 mt-1">{profile.period}</p>
-              <div className="flex items-center gap-2 text-xs text-slate-300 mt-3">
-                <Languages className="w-4 h-4 text-[#00c8ff]" />
-                <span>Languages: {profile.languages.join(" · ")}</span>
+        <div className="space-y-4 mt-10">
+          <div className="domain-card rounded-3xl p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <span className="p-3.5 rounded-2xl bg-gradient-to-br from-[#2563eb]/30 to-[#7c3aed]/30 border border-[#00c8ff]/35 text-[#00c8ff]">
+                <GraduationCap className="w-7 h-7" />
+              </span>
+              <div>
+                <h3 className="text-2xl font-bold font-display text-white">
+                  B.Tech, Artificial Intelligence and Machine Learning
+                </h3>
+                <p className="text-sm text-[#a855f7] font-medium mt-1">{profile.college}</p>
+                <p className="text-xs font-mono text-slate-400 mt-1">{profile.period}</p>
+                <div className="flex items-center gap-2 text-xs text-slate-300 mt-3">
+                  <Languages className="w-4 h-4 text-[#00c8ff]" />
+                  <span>Languages: {profile.languages.join(" · ")}</span>
+                </div>
               </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#080d24] border border-[#00c8ff]/35 px-6 py-4 text-center shrink-0">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400">CGPA</p>
+              <p className="text-3xl font-bold font-display text-gradient-blue mt-0.5">
+                {profile.cgpa}
+              </p>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#080d24] border border-[#00c8ff]/35 px-6 py-4 text-center shrink-0">
-            <p className="text-xs font-mono uppercase tracking-wider text-slate-400">CGPA</p>
-            <p className="text-3xl font-bold font-display text-gradient-blue mt-0.5">
-              {profile.cgpa}
-            </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="domain-card rounded-2xl p-6 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-base font-bold font-display text-white">
+                  K.C. Public Senior Secondary School
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">Senior Secondary — CBSE</p>
+              </div>
+              <span className="text-lg font-bold font-display text-[#00c8ff]">70%</span>
+            </div>
+
+            <div className="domain-card rounded-2xl p-6 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-base font-bold font-display text-white">
+                  Maharishi Dayanand Inter College
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">Secondary — UP Board</p>
+              </div>
+              <span className="text-lg font-bold font-display text-[#a855f7]">88.6%</span>
+            </div>
           </div>
         </div>
       </section>
@@ -539,7 +563,7 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
           08 · Transmission
         </p>
         <h2 className="text-3xl sm:text-5xl font-bold font-display mt-2 text-white">
-          Connect With Me
+          <span className="text-gradient-infinity">LET’S BUILD SOMETHING LIMITLESS.</span>
         </h2>
         <p className="text-sm sm:text-base text-slate-300 mt-3 max-w-2xl">
           Open to Graduate Engineer Trainee, AI/ML, Data Analytics, and Full-Stack opportunities.
@@ -602,6 +626,16 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
               <div>
                 <p className="text-[10px] font-mono text-slate-400">LinkedIn</p>
                 <p className="text-sm font-semibold text-white">linkedin.com/in/sindhu-kumari-62a258290</p>
+              </div>
+            </a>
+
+            <a href="https://www.hackerrank.com/profile/sindhurajpoot26" target="_blank" rel="noreferrer" className="domain-card rounded-2xl p-4 flex items-center gap-3">
+              <span className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-300">
+                <CheckCircle2 className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-[10px] font-mono text-slate-400">HackerRank</p>
+                <p className="text-sm font-semibold text-white">hackerrank.com/profile/sindhurajpoot26</p>
               </div>
             </a>
 
