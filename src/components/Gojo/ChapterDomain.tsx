@@ -77,24 +77,65 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
         }}
       />
 
-      {/* Chapter 3 Header Banner — Page 03 supplied Gojo void image */}
-      <div className="relative z-10 border-b border-[#00c8ff]/15 py-24 overflow-hidden">
+      {/* Chapter 3 Full Cinematic Opener — 3rd supplied Gojo image (Unlimited Void) */}
+      <div className="relative z-10 min-h-[82vh] flex items-center justify-center border-b border-[#00c8ff]/20 py-28 overflow-hidden">
         <img
           src="/images/gojo-void.jpg"
           alt="Gojo Domain Expansion Unlimited Void"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-70 bg-ken-burns"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#080d24]/65 to-[#050510]" />
-        <div className="relative z-10 section-shell text-center">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#00c8ff]/35 bg-[#080d24]/80 text-[11px] font-mono uppercase tracking-[0.22em] text-[#00c8ff]">
-            Page 03 · Domain Expansion
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 45%, rgba(8,13,36,0.28) 0%, rgba(5,5,16,0.72) 66%, rgba(5,5,16,0.96) 100%)",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-transparent to-[#050510]" />
+
+        {/* Subtle Domain Void Rings */}
+        <div
+          aria-hidden="true"
+          className="ring-spin absolute left-1/2 top-1/2 w-[480px] h-[480px] sm:w-[680px] sm:h-[680px] rounded-full border border-[#a855f7]/25 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="ring-spin-reverse absolute left-1/2 top-1/2 w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] rounded-full border border-dashed border-[#00c8ff]/30 pointer-events-none"
+        />
+
+        <div className="relative z-10 section-shell text-center flex flex-col items-center">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#a855f7]/50 bg-[#080d24]/80 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.24em] text-[#a855f7] shadow-[0_0_24px_rgba(168,85,247,0.28)]">
+            Page 03 · Domain Expansion — Infinite Void
           </span>
-          <h2 className="mt-5 text-3xl sm:text-5xl font-bold font-display">
+          <h2 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold font-display leading-tight glow-text-purple">
             <span className="text-gradient-infinity">MY PROFESSIONAL WORLD</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-            Inside the domain — real research, production AI/ML builds, verified metrics, and full-stack engineering.
+          <p className="mt-4 text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Inside the domain — real research at IIT Delhi, production AI/ML builds, verified metrics, and full-stack engineering.
           </p>
+
+          {/* Quick section jump pills */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5 max-w-3xl">
+            {[
+              { id: "about", label: "About" },
+              { id: "skills", label: "Skills" },
+              { id: "experience", label: "Experience" },
+              { id: "projects", label: "Projects" },
+              { id: "achievements", label: "Achievements" },
+              { id: "education", label: "Education" },
+              { id: "research", label: "Research" },
+              { id: "contact", label: "Contact" },
+            ].map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="px-4 py-2 rounded-xl border border-white/15 bg-[#080d24]/75 backdrop-blur-md text-xs font-mono uppercase tracking-wider text-slate-200 hover:border-[#00c8ff] hover:text-[#00c8ff] hover:bg-[#00c8ff]/10 transition"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -516,13 +557,13 @@ export default function ChapterDomain({ onOpenDemo, onOpenResume, onOpenDevelope
       </section>
 
       {/* ================= RESEARCH & OPEN SOURCE ================= */}
-      <section id="research" className="relative z-10 py-24 border-t border-white/10 overflow-hidden">
+      <section id="research" className="relative z-10 py-24 border-t border-white/10 overflow-hidden scroll-mt-20">
         <img
-          src="/gojo/gojo-void.jpg"
+          src="/images/gojo-void.jpg"
           alt="Unlimited Void cosmic backdrop"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-15 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-30 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#050510]/80 to-[#050510] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#050510]/70 to-[#050510] pointer-events-none" />
 
         <div className="relative z-10 section-shell">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#00c8ff]">
